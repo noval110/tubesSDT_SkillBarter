@@ -32,7 +32,6 @@ Windows : SkillBarter.exe
 Linux   : ./SkillBarter
 
 Atau di Windows cukup klik dua kali compile.bat.
-Panduan lengkap untuk VS Code ada di PANDUAN_VSCODE.txt.
 
 CATATAN IMPLEMENTASI
 - Data masih disimpan di memori selama program berjalan, belum menggunakan file/database.
