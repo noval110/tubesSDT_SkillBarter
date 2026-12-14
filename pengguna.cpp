@@ -96,3 +96,39 @@ void tampilkanPengguna(const ArrayPengguna &A) {
         }
     }
 }
+
+bool hapusPengguna(ArrayPengguna &A, const string &id) {
+    bool berhasil = false;
+    int posisi = cariPenggunaSequential(A, id);
+    int i;
+
+    if (posisi != -1) {
+        hapusSemuaSkill(A.data[posisi]);
+        for (i = posisi; i < A.jumlah - 1; i++) {
+            A.data[i] = A.data[i + 1];
+        }
+        A.jumlah--;
+        berhasil = true;
+    }
+
+    return berhasil;
+}
+
+int tampilkanPenggunaBerdasarkanSkill(const ArrayPengguna &A, const string &namaSkill) {
+    int i;
+    int banyak = 0;
+
+    cout << "\n===== PENGGUNA DENGAN SKILL \"" << namaSkill << "\" =====" << endl;
+    for (i = 0; i < A.jumlah; i++) {
+        if (cariSkillNama(A.data[i], namaSkill)) {
+            banyak++;
+            cout << banyak << ". " << A.data[i].id << " | " << A.data[i].nama
+                 << " | Kontak: " << A.data[i].kontak << endl;
+        }
+    }
+    if (banyak == 0) {
+        cout << "Tidak ada pengguna yang memiliki skill tersebut.\n";
+    }
+
+    return banyak;
+}
