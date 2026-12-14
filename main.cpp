@@ -1,10 +1,24 @@
 #include <iostream>
 #include <string>
+#include <cctype>
 #include "pengguna.h"
 #include "skill.h"
 #include "queue_barter.h"
 #include "stack_riwayat.h"
+#include "proses_barter.h"
 using namespace std;
+
+// I.S. nomor berisi bilangan bulat positif.
+// F.S. Mengembalikan ID permintaan berformat Q001, Q002, dst.
+string buatIdPermintaan(int nomor) {
+    string angka = to_string(nomor);
+
+    while (angka.size() < 3) {
+        angka = "0" + angka;
+    }
+
+    return "Q" + angka;
+}
 
 // I.S. Array pengguna, queue barter, dan stack riwayat sudah dibuat kosong.
 // F.S. Data simulasi pengguna, skill, antrean barter, dan riwayat sudah dimasukkan.
@@ -90,10 +104,12 @@ void menuUtama() {
     cout << "6.  Tambah skill pengguna (Linked List)" << endl;
     cout << "7.  Ajukan permintaan barter (Enqueue)" << endl;
     cout << "8.  Tampilkan antrean barter (Queue)" << endl;
-    cout << "9.  Proses permintaan terdepan (Dequeue)" << endl;
+    cout << "9.  Proses permintaan terdepan: terima/tolak (Dequeue)" << endl;
     cout << "10. Tampilkan riwayat aksi (Stack)" << endl;
-    cout << "11. Catat aksi baru (Push)" << endl;
-    cout << "12. Hapus catatan terakhir (Pop)" << endl;
+    cout << "11. Catat aksi manual (Push)" << endl;
+    cout << "12. UNDO aksi terakhir (Pop + Rollback)" << endl;
+    cout << "13. Hapus skill pengguna (Delete Linked List)" << endl;
+    cout << "14. Cari pengguna berdasarkan skill" << endl;
     cout << "0.  Keluar" << endl;
     cout << "----------------------------------------------" << endl;
     cout << "Pilih menu: ";
@@ -110,8 +126,14 @@ int main() {
     int posisi;
     string id, nama, kontak, idSkill, namaSkill;
     string idPemohon, idTujuan, skillDitawarkan, skillDiminta;
-    string aksi, aksiKeluar;
+    string aksi, pesan, jawaban, idSkillP, idSkillT, namaTerhapus;
+    string idPermintaanBaru;
+    string skillDicari;
+    char keputusan;
+    int nomorPermintaan = 4;
+    int posisiTujuan;
     PermintaanBarter permintaan;
+    NodeRiwayat riwayatKeluar;
 
     createArrayPengguna(daftarPengguna);
     createQueue(antreanBarter);
@@ -119,7 +141,7 @@ int main() {
     isiDataContoh(daftarPengguna, antreanBarter, riwayatAksi);
 
     cout << "\nData simulasi awal berhasil dimuat." << endl;
-    cout << "Gunakan menu untuk mencoba empat struktur data." << endl;
+    cout << "Gunakan menu untuk mencoba empat struktur data (Progres 2)." << endl;
 
     while (pilihan != 0) {
         menuUtama();
@@ -128,7 +150,7 @@ int main() {
             cin.clear();
             cin.ignore(10000, '\n');
             cout << "Input harus berupa angka. Silakan coba lagi.\n";
-            pilihan = -1;
+            pilihan = cin.eof() ? 0 : -1;
         } else {
             cin.ignore(10000, '\n');
 
@@ -143,7 +165,7 @@ int main() {
                 getline(cin, kontak);
 
                 if (tambahPengguna(daftarPengguna, id, nama, kontak)) {
-                    pushStack(riwayatAksi, "Pengguna " + nama + " didaftarkan");
+                    pushStackUndo(riwayatAksi, "Pengguna " + nama + " didaftarkan", "TAMBAH_PENGGUNA", id, "", "", PermintaanBarter());
                     cout << "Pengguna berhasil ditambahkan.\n";
                 } else {
                     cout << "Gagal menambahkan pengguna. Kapasitas penuh atau ID sudah digunakan.\n";
@@ -189,7 +211,8 @@ int main() {
                     cout << "Nama skill: ";
                     getline(cin, namaSkill);
                     if (tambahSkill(daftarPengguna.data[posisi], idSkill, namaSkill)) {
-                        pushStack(riwayatAksi, "Skill " + namaSkill + " ditambahkan untuk " + daftarPengguna.data[posisi].nama);
+                        pushStackUndo(riwayatAksi, "Skill " + namaSkill + " ditambahkan untuk " + daftarPengguna.data[posisi].nama,
+                                      "TAMBAH_SKILL", id, idSkill, "", PermintaanBarter());
                         cout << "Skill berhasil ditambahkan.\n";
                     } else {
                         cout << "Gagal menambahkan skill. ID skill sudah digunakan pada pengguna tersebut.\n";
@@ -198,32 +221,36 @@ int main() {
                     cout << "Pengguna tidak ditemukan.\n";
                 }
             } else if (pilihan == 7) {
-                cout << "ID permintaan: ";
-                getline(cin, permintaan.idPermintaan);
+                idPermintaanBaru = buatIdPermintaan(nomorPermintaan);
+                cout << "ID permintaan (otomatis): " << idPermintaanBaru << endl;
                 cout << "ID pengguna pemohon: ";
                 getline(cin, idPemohon);
                 cout << "ID pengguna tujuan: ";
                 getline(cin, idTujuan);
+                cout << "Skill yang ditawarkan: ";
+                getline(cin, skillDitawarkan);
+                cout << "Skill yang diminta: ";
+                getline(cin, skillDiminta);
 
                 posisi = cariPenggunaSequential(daftarPengguna, idPemohon);
-                int posisiTujuan = cariPenggunaSequential(daftarPengguna, idTujuan);
+                posisiTujuan = cariPenggunaSequential(daftarPengguna, idTujuan);
 
-                if (posisi != -1 && posisiTujuan != -1 && idPemohon != idTujuan) {
-                    permintaan.idPemohon = idPemohon;
-                    permintaan.namaPemohon = daftarPengguna.data[posisi].nama;
-                    permintaan.idTujuan = idTujuan;
-                    permintaan.namaTujuan = daftarPengguna.data[posisiTujuan].nama;
-                    cout << "Skill yang ditawarkan: ";
-                    getline(cin, skillDitawarkan);
-                    cout << "Skill yang diminta: ";
-                    getline(cin, skillDiminta);
-                    permintaan.skillDitawarkan = skillDitawarkan;
-                    permintaan.skillDiminta = skillDiminta;
+                permintaan.idPermintaan = idPermintaanBaru;
+                permintaan.idPemohon = idPemohon;
+                permintaan.idTujuan = idTujuan;
+                permintaan.namaPemohon = (posisi != -1) ? daftarPengguna.data[posisi].nama : "";
+                permintaan.namaTujuan = (posisiTujuan != -1) ? daftarPengguna.data[posisiTujuan].nama : "";
+                permintaan.skillDitawarkan = skillDitawarkan;
+                permintaan.skillDiminta = skillDiminta;
+
+                if (validasiPermintaan(daftarPengguna, permintaan, pesan)) {
                     enqueue(antreanBarter, permintaan);
-                    pushStack(riwayatAksi, "Permintaan " + permintaan.idPermintaan + " masuk ke antrean");
-                    cout << "Permintaan berhasil masuk ke antrean.\n";
+                    nomorPermintaan++;
+                    pushStackUndo(riwayatAksi, "Permintaan " + permintaan.idPermintaan + " masuk ke antrean",
+                                  "AJUKAN_BARTER", "", "", "", permintaan);
+                    cout << "Permintaan " << permintaan.idPermintaan << " berhasil masuk ke antrean.\n";
                 } else {
-                    cout << "ID pemohon/tujuan tidak valid atau pengguna tidak boleh sama.\n";
+                    cout << "Permintaan ditolak sistem: " << pesan << endl;
                 }
             } else if (pilihan == 8) {
                 tampilkanQueue(antreanBarter);
@@ -234,7 +261,35 @@ int main() {
                          << " -> " << permintaan.namaTujuan << endl;
                     cout << "Menawarkan: " << permintaan.skillDitawarkan
                          << " | Meminta: " << permintaan.skillDiminta << endl;
-                    pushStack(riwayatAksi, "Permintaan " + permintaan.idPermintaan + " telah diproses");
+
+                    keputusan = ' ';
+                    while (keputusan != 'y' && keputusan != 'n') {
+                        cout << "Terima permintaan ini? (y/n): ";
+                        if (!getline(cin, jawaban)) {
+                            keputusan = 'n';
+                        } else if (!jawaban.empty()) {
+                            keputusan = static_cast<char>(tolower(static_cast<unsigned char>(jawaban[0])));
+                        }
+                    }
+
+                    if (keputusan == 'y') {
+                        if (jalankanBarter(daftarPengguna, permintaan, idSkillP, idSkillT, pesan)) {
+                            pushStackUndo(riwayatAksi, "Barter " + permintaan.namaPemohon + "-" + permintaan.namaTujuan
+                                          + " (" + permintaan.idPermintaan + ") diterima",
+                                          "TERIMA_BARTER", idSkillP, idSkillT, "", permintaan);
+                            cout << "Barter BERHASIL. " << permintaan.namaPemohon << " kini memiliki skill "
+                                 << permintaan.skillDiminta << ", " << permintaan.namaTujuan
+                                 << " kini memiliki skill " << permintaan.skillDitawarkan << ".\n";
+                        } else {
+                            pushStackUndo(riwayatAksi, "Permintaan " + permintaan.idPermintaan + " dibatalkan sistem",
+                                          "TOLAK_BARTER", "", "", "", permintaan);
+                            cout << "Barter dibatalkan sistem: " << pesan << endl;
+                        }
+                    } else {
+                        pushStackUndo(riwayatAksi, "Permintaan " + permintaan.idPermintaan + " ditolak",
+                                      "TOLAK_BARTER", "", "", "", permintaan);
+                        cout << "Permintaan " << permintaan.idPermintaan << " ditolak.\n";
+                    }
                 } else {
                     cout << "Tidak ada permintaan untuk diproses.\n";
                 }
@@ -246,18 +301,42 @@ int main() {
                 pushStack(riwayatAksi, aksi);
                 cout << "Aksi berhasil dicatat pada TOP stack.\n";
             } else if (pilihan == 12) {
-                if (popStack(riwayatAksi, aksiKeluar)) {
-                    cout << "POP berhasil. Catatan terakhir dihapus dari stack: "
-                         << aksiKeluar << endl;
-                    cout << "Catatan: POP pada progres ini menghapus catatan riwayat, "
-                         << "belum membatalkan perubahan data pengguna/barter.\n";
+                if (popRiwayat(riwayatAksi, riwayatKeluar)) {
+                    cout << "POP berhasil. Aksi dibatalkan: " << riwayatKeluar.aksi << endl;
+                    if (undoAksi(daftarPengguna, antreanBarter, riwayatKeluar, pesan)) {
+                        cout << "UNDO berhasil. " << pesan << endl;
+                    } else {
+                        cout << "UNDO gagal. " << pesan << endl;
+                    }
                 } else {
-                    cout << "Stack kosong, tidak ada riwayat untuk dihapus.\n";
+                    cout << "Stack kosong, tidak ada aksi untuk di-UNDO.\n";
                 }
+            } else if (pilihan == 13) {
+                cout << "Masukkan ID pengguna: ";
+                getline(cin, id);
+                posisi = cariPenggunaSequential(daftarPengguna, id);
+                if (posisi != -1) {
+                    tampilkanSkill(daftarPengguna.data[posisi]);
+                    cout << "ID skill yang akan dihapus: ";
+                    getline(cin, idSkill);
+                    if (hapusSkill(daftarPengguna.data[posisi], idSkill, namaTerhapus)) {
+                        pushStackUndo(riwayatAksi, "Skill " + namaTerhapus + " dihapus dari " + daftarPengguna.data[posisi].nama,
+                                      "HAPUS_SKILL", id, idSkill, namaTerhapus, PermintaanBarter());
+                        cout << "Skill " << namaTerhapus << " berhasil dihapus.\n";
+                    } else {
+                        cout << "ID skill tidak ditemukan.\n";
+                    }
+                } else {
+                    cout << "Pengguna tidak ditemukan.\n";
+                }
+            } else if (pilihan == 14) {
+                cout << "Masukkan nama skill yang dicari: ";
+                getline(cin, skillDicari);
+                tampilkanPenggunaBerdasarkanSkill(daftarPengguna, skillDicari);
             } else if (pilihan == 0) {
                 cout << "Menutup SkillBarter...\n";
             } else {
-                cout << "Pilihan tidak tersedia. Silakan pilih menu 0-12.\n";
+                cout << "Pilihan tidak tersedia. Silakan pilih menu 0-14.\n";
             }
         }
     }

@@ -38,6 +38,15 @@ void enqueue(QueueBarter &Q, const PermintaanBarter &data);
 bool dequeue(QueueBarter &Q, PermintaanBarter &dataKeluar);
 
 // I.S. Q mungkin kosong atau berisi permintaan.
+// F.S. Permintaan dikembalikan ke posisi front (dipakai saat UNDO proses barter).
+void enqueueDepan(QueueBarter &Q, const PermintaanBarter &data);
+
+// I.S. Q mungkin kosong atau berisi permintaan.
+// F.S. Permintaan dengan ID tersebut dihapus dari posisi mana pun (dipakai saat UNDO pengajuan).
+//      Mengembalikan false jika ID tidak ditemukan.
+bool hapusPermintaan(QueueBarter &Q, const string &idPermintaan);
+
+// I.S. Q mungkin kosong atau berisi permintaan.
 // F.S. Seluruh isi antrean ditampilkan dari front ke rear.
 void tampilkanQueue(const QueueBarter &Q);
 

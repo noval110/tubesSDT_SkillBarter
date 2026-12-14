@@ -1,0 +1,628 @@
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Masukkan nama skill yang dicari: 
+===== PENGGUNA DENGAN SKILL "Gitar" =====
+1. U002 | Budi | Kontak: 081200000002
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: ID permintaan (otomatis): Q004
+ID pengguna pemohon: ID pengguna tujuan: Skill yang ditawarkan: Skill yang diminta: Permintaan ditolak sistem: Dimas tidak memiliki skill "Gitar".
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: ID permintaan (otomatis): Q004
+ID pengguna pemohon: ID pengguna tujuan: Skill yang ditawarkan: Skill yang diminta: Permintaan Q004 berhasil masuk ke antrean.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: 
+========== ANTREAN PERMINTAAN BARTER (FIFO) ==========
+1. Q001 | Rani -> Budi | Menawarkan: Desain Grafis | Meminta: Gitar
+2. Q002 | Sinta -> Dimas | Menawarkan: Bahasa Inggris | Meminta: Python
+3. Q003 | Budi -> Sinta | Menawarkan: Gitar | Meminta: Bahasa Inggris
+4. Q004 | Dimas -> Rani | Menawarkan: Python | Meminta: Fotografi
+Front = permintaan paling awal, Rear = permintaan paling akhir.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Permintaan terdepan sedang diproses:
+Q001 | Rani -> Budi
+Menawarkan: Desain Grafis | Meminta: Gitar
+Terima permintaan ini? (y/n): Barter BERHASIL. Rani kini memiliki skill Gitar, Budi kini memiliki skill Desain Grafis.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Masukkan ID pengguna: 
+Skill milik Rani (U001)
+1. S001 - Desain Grafis
+2. S002 - Editing Video
+3. S003 - Fotografi
+4. BQ001-P - Gitar
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Masukkan ID pengguna: 
+Skill milik Budi (U002)
+1. S004 - Gitar
+2. BQ001-T - Desain Grafis
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: 
+========== RIWAYAT AKSI (STACK / LIFO) ==========
+1. Barter Rani-Budi (Q001) diterima  [dapat di-UNDO]  <-- TOP
+2. Permintaan Q004 masuk ke antrean  [dapat di-UNDO]
+3. Barter Rani-Budi selesai
+4. Skill Sinta ditambahkan
+5. Pengguna Dimas didaftarkan
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: POP berhasil. Aksi dibatalkan: Barter Rani-Budi (Q001) diterima
+UNDO berhasil. Barter Q001 dibatalkan: skill hasil barter dihapus, permintaan kembali ke FRONT antrean.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: 
+========== ANTREAN PERMINTAAN BARTER (FIFO) ==========
+1. Q001 | Rani -> Budi | Menawarkan: Desain Grafis | Meminta: Gitar
+2. Q002 | Sinta -> Dimas | Menawarkan: Bahasa Inggris | Meminta: Python
+3. Q003 | Budi -> Sinta | Menawarkan: Gitar | Meminta: Bahasa Inggris
+4. Q004 | Dimas -> Rani | Menawarkan: Python | Meminta: Fotografi
+Front = permintaan paling awal, Rear = permintaan paling akhir.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Masukkan ID pengguna: 
+Skill milik Rani (U001)
+1. S001 - Desain Grafis
+2. S002 - Editing Video
+3. S003 - Fotografi
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Masukkan ID pengguna: 
+Skill milik Rani (U001)
+1. S001 - Desain Grafis
+2. S002 - Editing Video
+3. S003 - Fotografi
+ID skill yang akan dihapus: Skill Editing Video berhasil dihapus.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Masukkan ID pengguna: 
+Skill milik Rani (U001)
+1. S001 - Desain Grafis
+2. S003 - Fotografi
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: POP berhasil. Aksi dibatalkan: Skill Editing Video dihapus dari Rani
+UNDO berhasil. Skill Editing Video dikembalikan ke Rani.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Masukkan ID pengguna: 
+Skill milik Rani (U001)
+1. S001 - Desain Grafis
+2. S003 - Fotografi
+3. S002 - Editing Video
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Permintaan terdepan sedang diproses:
+Q001 | Rani -> Budi
+Menawarkan: Desain Grafis | Meminta: Gitar
+Terima permintaan ini? (y/n): Permintaan Q001 ditolak.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: 
+========== RIWAYAT AKSI (STACK / LIFO) ==========
+1. Permintaan Q001 ditolak  [dapat di-UNDO]  <-- TOP
+2. Permintaan Q004 masuk ke antrean  [dapat di-UNDO]
+3. Barter Rani-Budi selesai
+4. Skill Sinta ditambahkan
+5. Pengguna Dimas didaftarkan
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: POP berhasil. Aksi dibatalkan: Permintaan Q001 ditolak
+UNDO berhasil. Permintaan Q001 dikembalikan ke FRONT antrean.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: 
+========== ANTREAN PERMINTAAN BARTER (FIFO) ==========
+1. Q001 | Rani -> Budi | Menawarkan: Desain Grafis | Meminta: Gitar
+2. Q002 | Sinta -> Dimas | Menawarkan: Bahasa Inggris | Meminta: Python
+3. Q003 | Budi -> Sinta | Menawarkan: Gitar | Meminta: Bahasa Inggris
+4. Q004 | Dimas -> Rani | Menawarkan: Python | Meminta: Fotografi
+Front = permintaan paling awal, Rear = permintaan paling akhir.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: ID pengguna: Nama pengguna: Kontak: Pengguna berhasil ditambahkan.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: POP berhasil. Aksi dibatalkan: Pengguna Eka didaftarkan
+UNDO berhasil. Pengguna U005 dihapus kembali dari array.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: 
+========== DAFTAR PENGGUNA ==========
+ID	Nama		Kontak		Skill Utama
+-------------------------------------------------------------
+U001	Rani		081200000001	Desain Grafis
+U002	Budi		081200000002	Gitar
+U003	Sinta		081200000003	Bahasa Inggris
+U004	Dimas		081200000004	Python
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: ID permintaan (otomatis): Q005
+ID pengguna pemohon: ID pengguna tujuan: Skill yang ditawarkan: Skill yang diminta: Permintaan Q005 berhasil masuk ke antrean.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Permintaan terdepan sedang diproses:
+Q001 | Rani -> Budi
+Menawarkan: Desain Grafis | Meminta: Gitar
+Terima permintaan ini? (y/n): Barter BERHASIL. Rani kini memiliki skill Gitar, Budi kini memiliki skill Desain Grafis.
+
+==============================================
+             APLIKASI SKILLBARTER             
+       Aplikasi Barter Keterampilan C++       
+==============================================
+1.  Tampilkan seluruh pengguna (Array)
+2.  Tambah pengguna (Array of Struct)
+3.  Cari pengguna - Sequential Search
+4.  Cari pengguna - Binary Search
+5.  Tampilkan skill seorang pengguna (Linked List)
+6.  Tambah skill pengguna (Linked List)
+7.  Ajukan permintaan barter (Enqueue)
+8.  Tampilkan antrean barter (Queue)
+9.  Proses permintaan terdepan: terima/tolak (Dequeue)
+10. Tampilkan riwayat aksi (Stack)
+11. Catat aksi manual (Push)
+12. UNDO aksi terakhir (Pop + Rollback)
+13. Hapus skill pengguna (Delete Linked List)
+14. Cari pengguna berdasarkan skill
+0.  Keluar
+----------------------------------------------
+Pilih menu: Menutup SkillBarter...

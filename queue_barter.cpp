@@ -44,6 +44,45 @@ bool dequeue(QueueBarter &Q, PermintaanBarter &dataKeluar) {
     return berhasil;
 }
 
+void enqueueDepan(QueueBarter &Q, const PermintaanBarter &data) {
+    NodeQueue* baru = new NodeQueue;
+    baru->info = data;
+    baru->next = Q.front;
+    Q.front = baru;
+
+    if (Q.rear == nullptr) {
+        Q.rear = baru;
+    }
+    Q.jumlah++;
+}
+
+bool hapusPermintaan(QueueBarter &Q, const string &idPermintaan) {
+    bool berhasil = false;
+    NodeQueue* bantu = Q.front;
+    NodeQueue* sebelum = nullptr;
+
+    while (bantu != nullptr && bantu->info.idPermintaan != idPermintaan) {
+        sebelum = bantu;
+        bantu = bantu->next;
+    }
+
+    if (bantu != nullptr) {
+        if (sebelum == nullptr) {
+            Q.front = bantu->next;
+        } else {
+            sebelum->next = bantu->next;
+        }
+        if (bantu == Q.rear) {
+            Q.rear = sebelum;
+        }
+        delete bantu;
+        Q.jumlah--;
+        berhasil = true;
+    }
+
+    return berhasil;
+}
+
 void tampilkanQueue(const QueueBarter &Q) {
     NodeQueue* bantu = Q.front;
     int nomor = 1;

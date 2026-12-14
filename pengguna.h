@@ -45,4 +45,14 @@ int cariPenggunaBinary(const ArrayPengguna &A, const string &id);
 // F.S. Seluruh data pengguna ditampilkan.
 void tampilkanPengguna(const ArrayPengguna &A);
 
+// I.S. A berisi data pengguna.
+// F.S. Pengguna dengan ID tersebut dihapus beserta seluruh skill-nya, elemen sesudahnya digeser.
+//      Mengembalikan false jika ID tidak ditemukan.
+bool hapusPengguna(ArrayPengguna &A, const string &id);
+
+// I.S. A berisi data pengguna.
+// F.S. Pengguna yang memiliki skill dengan nama tersebut ditampilkan.
+//      Mengembalikan banyaknya pengguna yang ditemukan.
+int tampilkanPenggunaBerdasarkanSkill(const ArrayPengguna &A, const string &namaSkill);
+
 #endif
