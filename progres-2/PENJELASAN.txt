@@ -1,0 +1,93 @@
+PENJELASAN PROGRES 2 - SKILLBARTER
+Kelompok 31
+
+1. APA YANG DIKERJAKAN
+Progres 2 membuat proses barter berjalan sungguhan. Permintaan diperiksa dulu, barter bisa diterima
+atau ditolak, skill pengguna benar-benar bertambah, dan aksi terakhir bisa dibatalkan (UNDO).
+Jumlah menu menjadi 14.
+
+2. STRUKTUR DATA
+- Array of Struct (pengguna.h, pengguna.cpp)
+  Menyimpan data pengguna. Sekarang elemennya bisa dihapus dengan menggeser elemen sesudahnya.
+- Linked List (skill.h, skill.cpp)
+  Menyimpan skill setiap pengguna. Sekarang node bisa dihapus di awal, tengah, atau akhir.
+- Queue (queue_barter.h, queue_barter.cpp)
+  Menyimpan antrean permintaan barter (FIFO).
+- Stack (stack_riwayat.h, stack_riwayat.cpp)
+  Menyimpan riwayat aksi (LIFO) beserta data yang diperlukan untuk UNDO.
+
+3. FUNGSI PENTING
+proses_barter.cpp (modul baru)
+- validasiPermintaan: memeriksa bahwa kedua pengguna ada dan berbeda, masing-masing memiliki skill
+  yang ditukar, dan belum memiliki skill yang akan diterima. Jika gagal, alasannya ditampilkan.
+- jalankanBarter: memeriksa ulang permintaan, lalu menambahkan skill baru ke kedua pengguna.
+- undoAksi: membaca jenis aksi, lalu melakukan kebalikannya.
+
+skill.cpp
+- hapusSkill: mencari node berdasarkan ID, menyambungkan node sebelum dan sesudahnya, lalu
+  menghapus node itu.
+- cariSkillNama: mencari skill berdasarkan nama tanpa membedakan huruf besar dan kecil.
+
+pengguna.cpp
+- hapusPengguna: menghapus skill milik pengguna, lalu menggeser elemen array. Dipakai saat UNDO
+  tambah pengguna.
+- tampilkanPenggunaBerdasarkanSkill: menampilkan semua pengguna yang memiliki skill tertentu.
+
+queue_barter.cpp
+- enqueueDepan: mengembalikan permintaan ke depan antrean. Dipakai saat UNDO proses barter.
+- hapusPermintaan: menghapus permintaan dari posisi mana pun. Dipakai saat UNDO pengajuan.
+
+stack_riwayat.cpp
+- pushStackUndo: mencatat aksi beserta jenis dan data untuk membatalkannya.
+- popRiwayat: mengambil catatan paling atas secara lengkap untuk diproses undoAksi.
+
+main.cpp
+- buatIdPermintaan: membuat ID permintaan otomatis, yaitu Q004, Q005, dan seterusnya.
+
+4. YANG BERTAMBAH ATAU BERUBAH DARI PROGRES 1
+- Menu 7  : ID dibuat otomatis dan skill kedua pihak diperiksa.
+- Menu 9  : ada pilihan terima atau tolak. Jika diterima, kedua pihak mendapat skill baru.
+- Menu 12 : dari sekadar POP menjadi UNDO yang membatalkan perubahan data.
+- Menu 13 : hapus skill (baru).
+- Menu 14 : cari pengguna berdasarkan skill (baru).
+- NodeRiwayat bertambah isinya: jenis, info1, info2, info3, dan permintaan.
+
+5. KEKURANGAN YANG DIPERBAIKI DI PROGRES 3
+- Data hilang saat program ditutup karena belum disimpan ke file.
+- Belum ada daftar skill yang ingin dipelajari, jadi pasangan barter harus dicari sendiri.
+- Hasil barter belum punya riwayat transaksi khusus, dan belum ada ranking.
+- Data pengguna belum bisa diedit. Hapus pengguna juga belum ada di menu.
+
+6. PERTANYAAN YANG MUNGKIN DITANYAKAN DOSEN
+T: Mengapa UNDO memakai Stack?
+J: Aksi yang dibatalkan adalah yang paling akhir dilakukan, sesuai dengan sifat LIFO.
+
+T: Bagaimana program tahu cara membatalkan sebuah aksi?
+J: Setiap catatan menyimpan jenis aksi dan datanya. Contohnya, TAMBAH_SKILL menyimpan ID pengguna
+   dan ID skill, sehingga undoAksi tahu skill mana yang harus dihapus.
+
+T: Mengapa permintaan diperiksa lagi saat diterima?
+J: Keadaan bisa berubah selama menunggu di antrean, misalnya skill yang ditawarkan sudah dihapus.
+   Jika sudah tidak valid, barter dibatalkan sistem.
+
+T: Setelah barter, apakah skill lama hilang?
+J: Tidak. Barter di sini adalah bertukar ilmu, jadi skill lama tetap ada dan bertambah satu.
+
+T: Bagaimana cara menghapus node di linked list?
+J: Program menyimpan pointer ke node sebelumnya. Jika node pertama yang dihapus, firstSkill
+   dipindah ke node berikutnya. Jika bukan, node sebelumnya disambungkan ke node sesudahnya.
+
+7. URUTAN MENU UNTUK DEMO
+1)  Menu 7  : isi U002, U001, Python, Fotografi. Ditolak karena Budi tidak memiliki Python.
+2)  Menu 7  : isi U004, U001, Python, Fotografi. Berhasil dengan ID Q004.
+3)  Menu 8  : tampilkan antrean.
+4)  Menu 9  : jawab y. Q001 (Rani dan Budi) diterima.
+5)  Menu 5  : isi U001. Rani sekarang memiliki Gitar.
+6)  Menu 10 : aksi terakhir di TOP bertanda [dapat di-UNDO].
+7)  Menu 12 : UNDO barter.
+8)  Menu 5  : isi U001. Gitar sudah hilang lagi.
+9)  Menu 8  : Q001 kembali ke depan antrean.
+10) Menu 13 : isi U001, S002. Skill Editing Video dihapus.
+11) Menu 12 : UNDO. Skill kembali, tetapi posisinya di akhir list.
+12) Menu 14 : isi gitar. Budi ditemukan walaupun ditulis dengan huruf kecil.
+13) Menu 0  : keluar.

@@ -1,0 +1,82 @@
+PENJELASAN PROGRES 1 - SKILLBARTER
+Kelompok 31
+
+1. APA YANG DIKERJAKAN
+Progres 1 adalah fondasi program. Empat struktur data dasar dibuat dan bisa dicoba lewat 12 menu:
+mengelola pengguna, mencatat skill, mengantrekan permintaan barter, dan mencatat riwayat aksi.
+Saat program dibuka, data contoh (Rani, Budi, Sinta, Dimas) langsung dimuat.
+
+2. STRUKTUR DATA
+- Array of Struct (pengguna.h, pengguna.cpp)
+  Menyimpan data pengguna: ID, nama, kontak. Kapasitas 100 pengguna (MAX_PENGGUNA).
+- Linked List (skill.h, skill.cpp)
+  Menyimpan daftar skill. Setiap pengguna punya list sendiri lewat pointer firstSkill.
+- Queue (queue_barter.h, queue_barter.cpp)
+  Menyimpan antrean permintaan barter. Yang masuk lebih dulu diproses lebih dulu (FIFO).
+- Stack (stack_riwayat.h, stack_riwayat.cpp)
+  Menyimpan riwayat aksi. Yang terakhir dicatat berada paling atas (LIFO).
+
+3. FUNGSI PENTING
+pengguna.cpp
+- tambahPengguna: menaruh pengguna di akhir array. Ditolak jika array penuh atau ID sudah dipakai.
+- cariPenggunaSequential: memeriksa ID satu per satu dari awal sampai ketemu.
+- urutkanPengguna: mengurutkan pengguna berdasarkan ID dengan Bubble Sort.
+- cariPenggunaBinary: membagi dua daerah pencarian sampai ID ketemu. Data harus sudah terurut.
+
+skill.cpp
+- tambahSkill: membuat node baru lalu menyambungkannya di akhir list. Ditolak jika ID skill
+  sudah ada pada pengguna itu.
+- cariSkill: menelusuri list untuk memeriksa apakah ID skill sudah ada.
+- hapusSemuaSkill: menghapus semua node satu per satu saat program ditutup.
+
+queue_barter.cpp
+- enqueue: menambah permintaan di belakang (rear).
+- dequeue: mengambil dan menghapus permintaan paling depan (front).
+
+stack_riwayat.cpp
+- pushStack: menambah catatan di paling atas (top).
+- popStack: mengambil dan menghapus catatan paling atas.
+
+main.cpp
+- isiDataContoh: mengisi data awal untuk demo.
+- menuUtama dan main: menampilkan menu dan menjalankan pilihan sampai pengguna memilih 0.
+
+4. KEKURANGAN YANG DIPERBAIKI DI PROGRES 2
+- Permintaan barter hanya memeriksa ID pengguna. Kepemilikan skill belum diperiksa.
+- ID permintaan diketik sendiri, jadi bisa kembar.
+- Memproses permintaan hanya mengeluarkannya dari antrean. Skill pengguna belum bertambah.
+- POP hanya menghapus catatan, belum membatalkan perubahan data.
+- Skill belum bisa dihapus, dan pengguna belum bisa dicari berdasarkan skill.
+
+5. PERTANYAAN YANG MUNGKIN DITANYAKAN DOSEN
+T: Mengapa pengguna memakai array, sedangkan skill memakai linked list?
+J: Pengguna perlu diakses lewat indeks supaya bisa diurutkan dan dicari dengan Binary Search.
+   Jumlah skill tiap orang berbeda-beda, jadi linked list lebih hemat karena node dibuat
+   seperlunya.
+
+T: Mengapa antrean barter memakai Queue?
+J: Supaya adil. Permintaan yang masuk lebih dulu diproses lebih dulu.
+
+T: Apa beda Sequential Search dan Binary Search di program ini?
+J: Sequential memeriksa satu per satu, O(n), dan data boleh acak. Binary membagi dua daerah
+   pencarian, O(log n), tetapi data harus terurut. Karena itu menu 4 mengurutkan data dulu.
+
+T: Mengapa Queue punya pointer rear?
+J: Supaya enqueue langsung menyambung di belakang tanpa menelusuri list, jadi O(1).
+
+T: Apa yang terjadi pada memori saat program ditutup?
+J: Semua node skill, queue, dan stack dihapus dengan delete lewat hapusSemuaSkill, hapusQueue,
+   dan hapusStack.
+
+6. URUTAN MENU UNTUK DEMO
+1)  Menu 1  : tampilkan semua pengguna.
+2)  Menu 6  : tambah skill. Isi U001, S007, Memasak.
+3)  Menu 5  : isi U001. Memasak muncul di akhir list.
+4)  Menu 4  : isi U003. Data diurutkan, lalu Sinta ditemukan dengan Binary Search.
+5)  Menu 7  : isi Q004, U004, U001, Python, Fotografi.
+6)  Menu 8  : Q001 di depan, Q004 di belakang.
+7)  Menu 9  : Q001 keluar dari antrean.
+8)  Menu 5  : isi U001. Rani belum mendapat Gitar. Ini kekurangan yang diperbaiki di Progres 2.
+9)  Menu 10 : catatan terbaru ada di TOP.
+10) Menu 12 : catatan paling atas dihapus.
+11) Menu 0  : keluar.

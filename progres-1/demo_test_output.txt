@@ -2,8 +2,10 @@
 Data simulasi awal berhasil dimuat.
 Gunakan menu untuk mencoba empat struktur data.
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -19,7 +21,7 @@ Gunakan menu untuk mencoba empat struktur data.
 0.  Keluar
 ----------------------------------------------
 Pilih menu: 
-DAFTAR PENGGUNA
+========== DAFTAR PENGGUNA ==========
 ID	Nama		Kontak		Skill Utama
 -------------------------------------------------------------
 U001	Rani		081200000001	Desain Grafis
@@ -27,8 +29,10 @@ U002	Budi		081200000002	Gitar
 U003	Sinta		081200000003	Bahasa Inggris
 U004	Dimas		081200000004	Python
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -49,8 +53,10 @@ Skill milik Rani (U001)
 2. S002 - Editing Video
 3. S003 - Fotografi
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -66,14 +72,16 @@ Skill milik Rani (U001)
 0.  Keluar
 ----------------------------------------------
 Pilih menu: 
-ANTREAN PERMINTAAN BARTER (FIFO)
+========== ANTREAN PERMINTAAN BARTER (FIFO) ==========
 1. Q001 | Rani -> Budi | Menawarkan: Desain Grafis | Meminta: Gitar
 2. Q002 | Sinta -> Dimas | Menawarkan: Bahasa Inggris | Meminta: Python
 3. Q003 | Budi -> Sinta | Menawarkan: Gitar | Meminta: Bahasa Inggris
 Front = permintaan paling awal, Rear = permintaan paling akhir.
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -89,13 +97,15 @@ Front = permintaan paling awal, Rear = permintaan paling akhir.
 0.  Keluar
 ----------------------------------------------
 Pilih menu: 
-RIWAYAT AKSI (STACK / LIFO)
+========== RIWAYAT AKSI (STACK / LIFO) ==========
 1. Barter Rani-Budi selesai  <-- TOP
 2. Skill Sinta ditambahkan
 3. Pengguna Dimas didaftarkan
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -112,8 +122,10 @@ RIWAYAT AKSI (STACK / LIFO)
 ----------------------------------------------
 Pilih menu: Masukkan ID pengguna yang dicari: Pengguna ditemukan: Rani | Kontak: 081200000001
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -131,8 +143,10 @@ Pilih menu: Masukkan ID pengguna yang dicari: Pengguna ditemukan: Rani | Kontak:
 Pilih menu: Data telah diurutkan berdasarkan ID untuk Binary Search.
 Masukkan ID pengguna yang dicari: Pengguna ditemukan: Dimas | Kontak: 081200000004
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -151,8 +165,10 @@ Pilih menu: Permintaan terdepan sedang diproses:
 Q001 | Rani -> Budi
 Menawarkan: Desain Grafis | Meminta: Gitar
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -168,13 +184,15 @@ Menawarkan: Desain Grafis | Meminta: Gitar
 0.  Keluar
 ----------------------------------------------
 Pilih menu: 
-ANTREAN PERMINTAAN BARTER (FIFO)
+========== ANTREAN PERMINTAAN BARTER (FIFO) ==========
 1. Q002 | Sinta -> Dimas | Menawarkan: Bahasa Inggris | Meminta: Python
 2. Q003 | Budi -> Sinta | Menawarkan: Gitar | Meminta: Bahasa Inggris
 Front = permintaan paling awal, Rear = permintaan paling akhir.
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -190,14 +208,16 @@ Front = permintaan paling awal, Rear = permintaan paling akhir.
 0.  Keluar
 ----------------------------------------------
 Pilih menu: 
-RIWAYAT AKSI (STACK / LIFO)
+========== RIWAYAT AKSI (STACK / LIFO) ==========
 1. Permintaan Q001 telah diproses  <-- TOP
 2. Barter Rani-Budi selesai
 3. Skill Sinta ditambahkan
 4. Pengguna Dimas didaftarkan
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -215,8 +235,10 @@ RIWAYAT AKSI (STACK / LIFO)
 Pilih menu: POP berhasil. Catatan terakhir dihapus dari stack: Permintaan Q001 telah diproses
 Catatan: POP pada progres ini menghapus catatan riwayat, belum membatalkan perubahan data pengguna/barter.
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
@@ -232,13 +254,15 @@ Catatan: POP pada progres ini menghapus catatan riwayat, belum membatalkan perub
 0.  Keluar
 ----------------------------------------------
 Pilih menu: 
-RIWAYAT AKSI (STACK / LIFO)
+========== RIWAYAT AKSI (STACK / LIFO) ==========
 1. Barter Rani-Budi selesai  <-- TOP
 2. Skill Sinta ditambahkan
 3. Pengguna Dimas didaftarkan
 
+==============================================
              APLIKASI SKILLBARTER             
        Aplikasi Barter Keterampilan C++       
+==============================================
 1.  Tampilkan seluruh pengguna (Array)
 2.  Tambah pengguna (Array of Struct)
 3.  Cari pengguna - Sequential Search
