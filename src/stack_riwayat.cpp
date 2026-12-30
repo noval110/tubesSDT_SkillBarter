@@ -59,7 +59,7 @@ void tampilkanStack(const StackRiwayat &S) {
     NodeRiwayat* bantu = S.top;
     int nomor = 1;
 
-    cout << "\n========== RIWAYAT AKSI (STACK / LIFO) ==========" << endl;
+    cout << "\nRIWAYAT AKSI (STACK / LIFO)" << endl;
     if (bantu == nullptr) {
         cout << "Belum ada riwayat aksi.\n";
     } else {

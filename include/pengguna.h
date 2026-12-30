@@ -7,12 +7,14 @@ using namespace std;
 const int MAX_PENGGUNA = 100;
 
 struct NodeSkill;
+struct NodeMinat;
 
 struct Pengguna {
     string id;
     string nama;
     string kontak;
     NodeSkill* firstSkill;
+    NodeMinat* firstMinat;
 };
 
 struct ArrayPengguna {
@@ -54,5 +56,11 @@ bool hapusPengguna(ArrayPengguna &A, const string &id);
 // F.S. Pengguna yang memiliki skill dengan nama tersebut ditampilkan.
 //      Mengembalikan banyaknya pengguna yang ditemukan.
 int tampilkanPenggunaBerdasarkanSkill(const ArrayPengguna &A, const string &namaSkill);
+
+// I.S. A berisi data pengguna.
+// F.S. Nama dan kontak pengguna dengan ID tersebut diganti, ID tidak berubah.
+//      Mengembalikan false jika ID tidak ditemukan.
+bool editPengguna(ArrayPengguna &A, const string &id,
+                  const string &namaBaru, const string &kontakBaru);
 
 #endif

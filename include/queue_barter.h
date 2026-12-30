@@ -54,4 +54,12 @@ void tampilkanQueue(const QueueBarter &Q);
 // F.S. Seluruh node queue dihapus dan Q kembali kosong.
 void hapusQueue(QueueBarter &Q);
 
+// I.S. Q mungkin kosong atau berisi permintaan.
+// F.S. Mengembalikan true jika pengguna menjadi pemohon atau tujuan pada salah satu permintaan.
+bool cekPenggunaDiQueue(const QueueBarter &Q, const string &idPengguna);
+
+// I.S. Q mungkin kosong atau berisi permintaan.
+// F.S. Nama pengguna dengan ID tersebut pada seluruh permintaan di Q diganti menjadi namaBaru.
+void perbaruiNamaDiQueue(QueueBarter &Q, const string &idPengguna, const string &namaBaru);
+
 #endif

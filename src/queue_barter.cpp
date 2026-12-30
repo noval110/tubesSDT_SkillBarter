@@ -87,7 +87,7 @@ void tampilkanQueue(const QueueBarter &Q) {
     NodeQueue* bantu = Q.front;
     int nomor = 1;
 
-    cout << "\n========== ANTREAN PERMINTAAN BARTER (FIFO) ==========" << endl;
+    cout << "\nANTREAN PERMINTAAN BARTER (FIFO)" << endl;
     if (bantu == nullptr) {
         cout << "Antrean masih kosong.\n";
     } else {
@@ -113,4 +113,32 @@ void hapusQueue(QueueBarter &Q) {
     }
     Q.rear = nullptr;
     Q.jumlah = 0;
+}
+
+bool cekPenggunaDiQueue(const QueueBarter &Q, const string &idPengguna) {
+    bool ditemukan = false;
+    NodeQueue* bantu = Q.front;
+
+    while (bantu != nullptr && !ditemukan) {
+        if (bantu->info.idPemohon == idPengguna || bantu->info.idTujuan == idPengguna) {
+            ditemukan = true;
+        }
+        bantu = bantu->next;
+    }
+
+    return ditemukan;
+}
+
+void perbaruiNamaDiQueue(QueueBarter &Q, const string &idPengguna, const string &namaBaru) {
+    NodeQueue* bantu = Q.front;
+
+    while (bantu != nullptr) {
+        if (bantu->info.idPemohon == idPengguna) {
+            bantu->info.namaPemohon = namaBaru;
+        }
+        if (bantu->info.idTujuan == idPengguna) {
+            bantu->info.namaTujuan = namaBaru;
+        }
+        bantu = bantu->next;
+    }
 }

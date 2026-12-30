@@ -1,6 +1,7 @@
 #include <iostream>
 #include "pengguna.h"
 #include "skill.h"
+#include "minat.h"
 using namespace std;
 
 void createArrayPengguna(ArrayPengguna &A) {
@@ -16,6 +17,7 @@ bool tambahPengguna(ArrayPengguna &A, const string &id,
         A.data[A.jumlah].nama = nama;
         A.data[A.jumlah].kontak = kontak;
         A.data[A.jumlah].firstSkill = nullptr;
+        A.data[A.jumlah].firstMinat = nullptr;
         A.jumlah++;
         berhasil = true;
     }
@@ -77,7 +79,7 @@ void tampilkanPengguna(const ArrayPengguna &A) {
     int i;
     NodeSkill* skillPertama;
 
-    cout << "\n========== DAFTAR PENGGUNA ==========" << endl;
+    cout << "\nDAFTAR PENGGUNA" << endl;
     if (A.jumlah == 0) {
         cout << "Belum ada pengguna.\n";
     } else {
@@ -104,6 +106,7 @@ bool hapusPengguna(ArrayPengguna &A, const string &id) {
 
     if (posisi != -1) {
         hapusSemuaSkill(A.data[posisi]);
+        hapusSemuaMinat(A.data[posisi]);
         for (i = posisi; i < A.jumlah - 1; i++) {
             A.data[i] = A.data[i + 1];
         }
@@ -118,7 +121,7 @@ int tampilkanPenggunaBerdasarkanSkill(const ArrayPengguna &A, const string &nama
     int i;
     int banyak = 0;
 
-    cout << "\n===== PENGGUNA DENGAN SKILL \"" << namaSkill << "\" =====" << endl;
+    cout << "\nPENGGUNA DENGAN SKILL \"" << namaSkill << "\"" << endl;
     for (i = 0; i < A.jumlah; i++) {
         if (cariSkillNama(A.data[i], namaSkill)) {
             banyak++;
@@ -131,4 +134,18 @@ int tampilkanPenggunaBerdasarkanSkill(const ArrayPengguna &A, const string &nama
     }
 
     return banyak;
+}
+
+bool editPengguna(ArrayPengguna &A, const string &id,
+                  const string &namaBaru, const string &kontakBaru) {
+    bool berhasil = false;
+    int posisi = cariPenggunaSequential(A, id);
+
+    if (posisi != -1) {
+        A.data[posisi].nama = namaBaru;
+        A.data[posisi].kontak = kontakBaru;
+        berhasil = true;
+    }
+
+    return berhasil;
 }

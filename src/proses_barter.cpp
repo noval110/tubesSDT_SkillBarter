@@ -1,5 +1,6 @@
 #include "proses_barter.h"
 #include "skill.h"
+#include "minat.h"
 using namespace std;
 
 bool validasiPermintaan(const ArrayPengguna &A, const PermintaanBarter &p, string &pesan) {
@@ -113,6 +114,31 @@ bool undoAksi(ArrayPengguna &A, QueueBarter &Q, const NodeRiwayat &r, string &pe
         enqueueDepan(Q, r.permintaan);
         pesan = "Permintaan " + r.permintaan.idPermintaan + " dikembalikan ke FRONT antrean.";
         berhasil = true;
+    } else if (r.jenis == "TAMBAH_MINAT") {
+        posisi = cariPenggunaSequential(A, r.info1);
+        if (posisi != -1 && hapusMinat(A.data[posisi], r.info2, sementara, posisi2)) {
+            pesan = "Minat " + sementara + " dihapus kembali dari " + A.data[posisi].nama + ".";
+            berhasil = true;
+        } else {
+            pesan = "Minat yang akan dibatalkan tidak ditemukan, UNDO gagal.";
+        }
+    } else if (r.jenis == "HAPUS_MINAT") {
+        posisi = cariPenggunaSequential(A, r.info1);
+        if (posisi != -1 && sisipMinat(A.data[posisi], r.info2, stoi(r.info3))) {
+            pesan = "Minat " + r.info2 + " dikembalikan ke " + A.data[posisi].nama + ".";
+            berhasil = true;
+        } else {
+            pesan = "Minat tidak dapat dikembalikan, UNDO gagal.";
+        }
+    } else if (r.jenis == "EDIT_PENGGUNA") {
+        if (editPengguna(A, r.info1, r.info2, r.info3)) {
+            perbaruiNamaDiQueue(Q, r.info1, r.info2);
+            pesan = "Data pengguna " + r.info1 + " dikembalikan ke nama " + r.info2
+                    + " dan kontak " + r.info3 + ".";
+            berhasil = true;
+        } else {
+            pesan = "Pengguna " + r.info1 + " tidak ditemukan, UNDO gagal.";
+        }
     } else {
         pesan = "Jenis aksi tidak dikenal, UNDO gagal.";
     }

@@ -7,3 +7,5 @@ bin/
 .vscode/
 .idea/
 "@ | Set-Content .gitignore
+data_skillbarter.txt
+data_skillbarter_rusak.txt

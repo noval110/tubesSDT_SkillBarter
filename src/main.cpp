@@ -6,6 +6,9 @@
 #include "queue_barter.h"
 #include "stack_riwayat.h"
 #include "proses_barter.h"
+#include "minat.h"
+#include "transaksi.h"
+#include "menu_final.h"
 using namespace std;
 
 // I.S. nomor berisi bilangan bulat positif.
@@ -92,24 +95,37 @@ void isiDataContoh(ArrayPengguna &A, QueueBarter &Q, StackRiwayat &S) {
 // I.S. Program siap menerima pilihan pengguna.
 // F.S. Menu utama SkillBarter ditampilkan ke layar.
 void menuUtama() {
-    cout << "\n==============================================" << endl;
+    cout << endl;
     cout << "             APLIKASI SKILLBARTER             " << endl;
     cout << "       Aplikasi Barter Keterampilan C++       " << endl;
-    cout << "==============================================" << endl;
+    cout << "\nPENGGUNA" << endl;
     cout << "1.  Tampilkan seluruh pengguna (Array)" << endl;
     cout << "2.  Tambah pengguna (Array of Struct)" << endl;
     cout << "3.  Cari pengguna - Sequential Search" << endl;
     cout << "4.  Cari pengguna - Binary Search" << endl;
+    cout << "21. Edit data pengguna" << endl;
+    cout << "22. Hapus pengguna permanen" << endl;
+    cout << "\nSKILL DAN MINAT" << endl;
     cout << "5.  Tampilkan skill seorang pengguna (Linked List)" << endl;
     cout << "6.  Tambah skill pengguna (Linked List)" << endl;
+    cout << "13. Hapus skill pengguna (Delete Linked List)" << endl;
+    cout << "14. Cari pengguna berdasarkan skill" << endl;
+    cout << "15. Tambah minat belajar (Linked List)" << endl;
+    cout << "16. Tampilkan minat seorang pengguna" << endl;
+    cout << "17. Hapus minat pengguna" << endl;
+    cout << "\nBARTER" << endl;
+    cout << "18. Rekomendasi pasangan barter" << endl;
     cout << "7.  Ajukan permintaan barter (Enqueue)" << endl;
     cout << "8.  Tampilkan antrean barter (Queue)" << endl;
     cout << "9.  Proses permintaan terdepan: terima/tolak (Dequeue)" << endl;
+    cout << "\nRIWAYAT DAN RANKING" << endl;
+    cout << "19. Riwayat transaksi barter" << endl;
+    cout << "20. Ranking pengguna (Selection Sort)" << endl;
     cout << "10. Tampilkan riwayat aksi (Stack)" << endl;
     cout << "11. Catat aksi manual (Push)" << endl;
     cout << "12. UNDO aksi terakhir (Pop + Rollback)" << endl;
-    cout << "13. Hapus skill pengguna (Delete Linked List)" << endl;
-    cout << "14. Cari pengguna berdasarkan skill" << endl;
+    cout << "\nDATA" << endl;
+    cout << "23. Simpan data ke file" << endl;
     cout << "0.  Keluar" << endl;
     cout << "----------------------------------------------" << endl;
     cout << "Pilih menu: ";
@@ -121,6 +137,7 @@ int main() {
     ArrayPengguna daftarPengguna;
     QueueBarter antreanBarter;
     StackRiwayat riwayatAksi;
+    ListTransaksi daftarTransaksi;
 
     int pilihan = -1;
     int posisi;
@@ -138,10 +155,13 @@ int main() {
     createArrayPengguna(daftarPengguna);
     createQueue(antreanBarter);
     createStack(riwayatAksi);
-    isiDataContoh(daftarPengguna, antreanBarter, riwayatAksi);
-
-    cout << "\nData simulasi awal berhasil dimuat." << endl;
-    cout << "Gunakan menu untuk mencoba empat struktur data (Progres 2)." << endl;
+    createListTransaksi(daftarTransaksi);
+    if (!muatDataAwal(daftarPengguna, antreanBarter, daftarTransaksi, nomorPermintaan)) {
+        isiDataContoh(daftarPengguna, antreanBarter, riwayatAksi);
+        isiMinatContoh(daftarPengguna);
+        cout << "\nData simulasi awal berhasil dimuat." << endl;
+    }
+    cout << "Gunakan menu untuk mencoba empat struktur data (Tahap Final)." << endl;
 
     while (pilihan != 0) {
         menuUtama();
@@ -277,17 +297,20 @@ int main() {
                             pushStackUndo(riwayatAksi, "Barter " + permintaan.namaPemohon + "-" + permintaan.namaTujuan
                                           + " (" + permintaan.idPermintaan + ") diterima",
                                           "TERIMA_BARTER", idSkillP, idSkillT, "", permintaan);
+                            tambahTransaksi(daftarTransaksi, permintaan, STATUS_DITERIMA);
                             cout << "Barter BERHASIL. " << permintaan.namaPemohon << " kini memiliki skill "
                                  << permintaan.skillDiminta << ", " << permintaan.namaTujuan
                                  << " kini memiliki skill " << permintaan.skillDitawarkan << ".\n";
                         } else {
                             pushStackUndo(riwayatAksi, "Permintaan " + permintaan.idPermintaan + " dibatalkan sistem",
                                           "TOLAK_BARTER", "", "", "", permintaan);
+                            tambahTransaksi(daftarTransaksi, permintaan, STATUS_DIBATALKAN);
                             cout << "Barter dibatalkan sistem: " << pesan << endl;
                         }
                     } else {
                         pushStackUndo(riwayatAksi, "Permintaan " + permintaan.idPermintaan + " ditolak",
                                       "TOLAK_BARTER", "", "", "", permintaan);
+                        tambahTransaksi(daftarTransaksi, permintaan, STATUS_DITOLAK);
                         cout << "Permintaan " << permintaan.idPermintaan << " ditolak.\n";
                     }
                 } else {
@@ -305,6 +328,9 @@ int main() {
                     cout << "POP berhasil. Aksi dibatalkan: " << riwayatKeluar.aksi << endl;
                     if (undoAksi(daftarPengguna, antreanBarter, riwayatKeluar, pesan)) {
                         cout << "UNDO berhasil. " << pesan << endl;
+                        if (riwayatKeluar.jenis == "TERIMA_BARTER" || riwayatKeluar.jenis == "TOLAK_BARTER") {
+                            hapusTransaksi(daftarTransaksi, riwayatKeluar.permintaan.idPermintaan);
+                        }
                     } else {
                         cout << "UNDO gagal. " << pesan << endl;
                     }
@@ -333,20 +359,43 @@ int main() {
                 cout << "Masukkan nama skill yang dicari: ";
                 getline(cin, skillDicari);
                 tampilkanPenggunaBerdasarkanSkill(daftarPengguna, skillDicari);
+            } else if (pilihan == 15) {
+                menuTambahMinat(daftarPengguna, riwayatAksi);
+            } else if (pilihan == 16) {
+                menuTampilkanMinat(daftarPengguna);
+            } else if (pilihan == 17) {
+                menuHapusMinat(daftarPengguna, riwayatAksi);
+            } else if (pilihan == 18) {
+                menuRekomendasi(daftarPengguna, antreanBarter, riwayatAksi,
+                                nomorPermintaan, buatIdPermintaan(nomorPermintaan));
+            } else if (pilihan == 19) {
+                menuRiwayatTransaksi(daftarPengguna, daftarTransaksi);
+            } else if (pilihan == 20) {
+                menuRanking(daftarPengguna, daftarTransaksi);
+            } else if (pilihan == 21) {
+                menuEditPengguna(daftarPengguna, antreanBarter, riwayatAksi);
+            } else if (pilihan == 22) {
+                menuHapusPengguna(daftarPengguna, antreanBarter, riwayatAksi, daftarTransaksi);
+            } else if (pilihan == 23) {
+                menuSimpanData(daftarPengguna, antreanBarter, daftarTransaksi, nomorPermintaan);
             } else if (pilihan == 0) {
                 cout << "Menutup SkillBarter...\n";
             } else {
-                cout << "Pilihan tidak tersedia. Silakan pilih menu 0-14.\n";
+                cout << "Pilihan tidak tersedia. Silakan pilih menu 0-23.\n";
             }
         }
     }
 
+    menuSimpanData(daftarPengguna, antreanBarter, daftarTransaksi, nomorPermintaan);
+
     int i;
     for (i = 0; i < daftarPengguna.jumlah; i++) {
         hapusSemuaSkill(daftarPengguna.data[i]);
+        hapusSemuaMinat(daftarPengguna.data[i]);
     }
     hapusQueue(antreanBarter);
     hapusStack(riwayatAksi);
+    hapusSemuaTransaksi(daftarTransaksi);
 
     return 0;
 }
