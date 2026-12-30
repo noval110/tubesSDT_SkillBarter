@@ -8,10 +8,10 @@ STRUKTUR DATA YANG DIIMPLEMENTASIKAN
 4. Stack           : menyimpan riwayat aksi dengan LIFO, kini dipakai untuk UNDO sungguhan.
 
 YANG DITAMBAHKAN PADA PROGRES 2
-- Validasi permintaan barter (menu 7): pemohon harus memiliki skill yang ditawarkan,
+- Validasi permintaan barter (menu 10): pemohon harus memiliki skill yang ditawarkan,
   tujuan harus memiliki skill yang diminta, dan kedua pihak belum memiliki skill yang akan diterima.
 - ID permintaan dibuat otomatis (Q004, Q005, ...) sehingga tidak ada ID ganda.
-- Proses barter lengkap (menu 9): permintaan terdepan di-dequeue, lalu diterima atau ditolak.
+- Proses barter lengkap (menu 11): permintaan terdepan di-dequeue, lalu diterima atau ditolak.
   Jika diterima, kedua pengguna mendapat skill baru (node baru pada linked list).
   Sebelum diterima, permintaan divalidasi ulang; jika sudah tidak valid, dibatalkan sistem.
 - UNDO sungguhan (menu 12): POP riwayat sekaligus membatalkan aksinya
@@ -59,7 +59,7 @@ CATATAN IMPLEMENTASI
 - Data disimpan ke file data_skillbarter.txt saat keluar atau lewat menu 23, lalu dimuat saat program dibuka.
 - Barter bersifat pertukaran ilmu: kedua pengguna tetap memiliki skill awalnya dan mendapat skill baru.
 - Binary Search mengharuskan data terurut; program menjalankan pengurutan berdasarkan ID sebelum pencarian.
-- Catatan manual (menu 11) tidak mengubah data, sehingga UNDO-nya hanya menghapus catatan.
+- Catatan manual (menu 9) tidak mengubah data, sehingga UNDO-nya hanya menghapus catatan.
 - Rencana progres 3 (penyimpanan file, ranking, dan fitur lain) sudah dikerjakan pada TAHAP FINAL.
 - UNDO hanya berlaku selama satu sesi karena isi Stack tidak disimpan ke file.
 - ID "-" dipakai untuk menandai pengguna terhapus di riwayat transaksi, jadi jangan dipakai sebagai ID pengguna.

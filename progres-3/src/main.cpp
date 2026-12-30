@@ -105,13 +105,13 @@ void menuUtama() {
     cout << "4.  Cari pengguna - Binary Search" << endl;
     cout << "5.  Tampilkan skill seorang pengguna (Linked List)" << endl;
     cout << "6.  Tambah skill pengguna (Linked List)" << endl;
-    cout << "7.  Ajukan permintaan barter (Enqueue)" << endl;
-    cout << "8.  Tampilkan antrean barter (Queue)" << endl;
-    cout << "9.  Proses permintaan terdepan: terima/tolak (Dequeue)" << endl;
-    cout << "10. Tampilkan riwayat aksi (Stack)" << endl;
-    cout << "11. Catat aksi manual (Push)" << endl;
-    cout << "12. UNDO aksi terakhir (Pop + Rollback)" << endl;
+    cout << "7.  Tampilkan antrean barter (Queue)" << endl;
+    cout << "8.  Tampilkan riwayat aksi (Stack)" << endl;
+    cout << "9.  Catat aksi manual (Push)" << endl;
     cout << "\nPROGRES 2" << endl;
+    cout << "10. Ajukan permintaan barter (Enqueue)" << endl;
+    cout << "11. Proses permintaan terdepan: terima/tolak (Dequeue)" << endl;
+    cout << "12. UNDO aksi terakhir (Pop + Rollback)" << endl;
     cout << "13. Hapus skill pengguna (Delete Linked List)" << endl;
     cout << "14. Cari pengguna berdasarkan skill" << endl;
     cout << "\nPROGRES 3 (FINAL)" << endl;
@@ -239,7 +239,7 @@ int main() {
                 } else {
                     cout << "Pengguna tidak ditemukan.\n";
                 }
-            } else if (pilihan == 7) {
+            } else if (pilihan == 10) {
                 idPermintaanBaru = buatIdPermintaan(nomorPermintaan);
                 cout << "ID permintaan (otomatis): " << idPermintaanBaru << endl;
                 cout << "ID pengguna pemohon: ";
@@ -271,9 +271,9 @@ int main() {
                 } else {
                     cout << "Permintaan ditolak sistem: " << pesan << endl;
                 }
-            } else if (pilihan == 8) {
+            } else if (pilihan == 7) {
                 tampilkanQueue(antreanBarter);
-            } else if (pilihan == 9) {
+            } else if (pilihan == 11) {
                 if (dequeue(antreanBarter, permintaan)) {
                     cout << "Permintaan terdepan sedang diproses:" << endl;
                     cout << permintaan.idPermintaan << " | " << permintaan.namaPemohon
@@ -315,9 +315,9 @@ int main() {
                 } else {
                     cout << "Tidak ada permintaan untuk diproses.\n";
                 }
-            } else if (pilihan == 10) {
+            } else if (pilihan == 8) {
                 tampilkanStack(riwayatAksi);
-            } else if (pilihan == 11) {
+            } else if (pilihan == 9) {
                 cout << "Masukkan deskripsi aksi: ";
                 getline(cin, aksi);
                 pushStack(riwayatAksi, aksi);
